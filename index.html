@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>แบบฟอร์มแจ้งเกิด ทร.1/1</title>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-5xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
+    <h1 class="text-2xl font-bold mb-6 text-center">แบบฟอร์มแจ้งเกิด (ทร. 1/1)</h1>
+
+    <!-- ค้นหาข้อมูล -->
+    <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+      <label class="block mb-2 font-medium text-blue-900">HN ผู้ป่วย</label>
+      <div class="flex gap-2">
+        <input id="hnInput" type="text" class="border p-2 rounded flex-1" placeholder="กรอก HN" value="01-25-006978">
+        <button id="callApiBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">ดึงข้อมูล</button>
+      </div>
+    </div>
+
+    <!-- ข้อมูลทารก -->
+    <section class="mb-8 mt-6">
+      <h2 class="text-xl font-semibold mb-4 border-b pb-2">1. ข้อมูลทารก</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium">ชื่อทารก</label>
+          <input id="babyName" type="text" class="w-full border rounded p-2" placeholder="ชื่อเด็ก" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">เพศ</label>
+          <select id="babyGender" class="w-full border rounded p-2">
+            <option>ชาย</option>
+            <option>หญิง</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">วัน-เวลาคลอด</label>
+          <input id="birthDateTime" type="datetime-local" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">น้ำหนักแรกเกิด (กรัม)</label>
+          <input id="birthWeight" type="number" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">ลักษณะการคลอด</label>
+          <select id="deliveryType" class="w-full border rounded p-2">
+            <option>คลอดปกติ</option>
+            <option>ผ่าตัดคลอด (C-Section)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">สถานที่เกิด</label>
+          <input id="birthPlace" type="text" class="w-full border rounded p-2" placeholder="ชื่อโรงพยาบาล" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ข้อมูลมารดา -->
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-4 border-b pb-2">2. ข้อมูลมารดา</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium">ชื่อ-สกุลมารดา</label>
+          <input id="motherName" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">เลขประจำตัวประชาชน</label>
+          <input id="motherIdCard" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">สัญชาติ</label>
+          <input id="motherNationality" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">วันเกิด</label>
+          <input id="motherBirthDate" type="date" class="w-full border rounded p-2" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium">ที่อยู่ตามทะเบียนบ้าน</label>
+          <input id="motherAddress" type="text" class="w-full border rounded p-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ข้อมูลบิดา -->
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-4 border-b pb-2">3. ข้อมูลบิดา</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium">ชื่อ-สกุลบิดา</label>
+          <input id="fatherName" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">เลขประจำตัวประชาชน</label>
+          <input id="fatherIdCard" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">สัญชาติ</label>
+          <input id="fatherNationality" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">วันเกิด</label>
+          <input id="fatherBirthDate" type="date" class="w-full border rounded p-2" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium">ที่อยู่ตามทะเบียนบ้าน</label>
+          <input id="fatherAddress" type="text" class="w-full border rounded p-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ผู้แจ้งเกิด -->
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-4 border-b pb-2">4. ผู้แจ้งเกิด</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium">ชื่อผู้แจ้ง</label>
+          <input id="reporterName" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">ความสัมพันธ์กับเด็ก</label>
+          <select id="reporterRelation" class="w-full border rounded p-2">
+            <option>มารดา</option>
+            <option>บิดา</option>
+            <option>พยาบาลผู้ทำคลอด</option>
+            <option>ญาติ</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium">ที่อยู่ผู้แจ้ง</label>
+          <input id="reporterAddress" type="text" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">เบอร์โทรติดต่อ</label>
+          <input id="reporterPhone" type="text" class="w-full border rounded p-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ไฟล์แนบ -->
+    <section class="mb-8">
+      <h2 class="text-xl font-semibold mb-4 border-b pb-2">5. ไฟล์แนบ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium">หนังสือรับรองการเกิด (รพ.)</label>
+          <input type="file" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">สำเนาบัตรประชาชนบิดา/มารดา</label>
+          <input type="file" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">สำเนาทะเบียนบ้าน</label>
+          <input type="file" class="w-full border rounded p-2" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">ใบสมรส (ถ้ามี)</label>
+          <input type="file" class="w-full border rounded p-2" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ปุ่มส่งข้อมูล -->
+    <div class="text-center mt-10 space-x-4">
+      <button id="previewBtn" type="button" class="bg-green-600 text-white px-6 py-3 rounded-xl hover:bg-green-700">
+        📄 Preview หนังสือรับรองการเกิด
+      </button>
+      <button class="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700">
+        ส่งข้อมูลไปยังกรมการปกครอง
+      </button>
+    </div>
+  </div>
+
+<script>
+// ปุ่ม Preview
+document.getElementById('previewBtn').addEventListener('click', function() {
+  const babyName = document.getElementById('babyName').value;
+  const babyGender = document.getElementById('babyGender').value;
+  const birthDateTime = document.getElementById('birthDateTime').value;
+  const birthWeight = document.getElementById('birthWeight').value;
+  const birthPlace = document.getElementById('birthPlace').value;
+  const motherName = document.getElementById('motherName').value;
+  const fatherName = document.getElementById('fatherName').value;
+  
+  const previewWindow = window.open('', '_blank', 'width=800,height=1000');
+  previewWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="th">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <script src="https://cdn.tailwindcss.com"><\/script>
+      <title>หนังสือรับรองการเกิด</title>
+    </head>
+    <body class="bg-gray-100 p-8">
+      <div class="max-w-3xl mx-auto bg-white p-12 shadow-2xl border-4 border-gray-800">
+        <div class="text-center mb-8">
+          <div class="text-3xl font-bold mb-2">หนังสือรับรองการเกิด </div>
+          <div class="text-xl">BIRTH CERTIFICATE</div>
+          <div class="text-sm text-gray-600 mt-2">ตามพระราชบัญญัติการทะเบียนราษฎร พ.ศ. 2534</div>
+        </div>
+        
+        <div class="border-t-2 border-b-2 border-gray-800 py-6 my-6">
+          <div class="text-center text-lg font-semibold mb-4">ข้อมูลทารก / Child Information</div>
+          
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="border-b pb-2">
+              <span class="font-semibold">ชื่อ-สกุล / Full Name:</span><br>
+              <span class="text-lg">${babyName || '-'}</span>
+            </div>
+            <div class="border-b pb-2">
+              <span class="font-semibold">เพศ / Gender:</span><br>
+              <span class="text-lg">${babyGender || '-'}</span>
+            </div>
+            <div class="border-b pb-2">
+              <span class="font-semibold">วัน-เวลาเกิด / Date-Time of Birth:</span><br>
+              <span class="text-lg">${birthDateTime ? new Date(birthDateTime).toLocaleString('th-TH') : '-'}</span>
+            </div>
+            <div class="border-b pb-2">
+              <span class="font-semibold">น้ำหนัก / Weight:</span><br>
+              <span class="text-lg">${birthWeight ? birthWeight + ' กรัม' : '-'}</span>
+            </div>
+            <div class="border-b pb-2 col-span-2">
+              <span class="font-semibold">สถานที่เกิด / Place of Birth:</span><br>
+              <span class="text-lg">${birthPlace || '-'}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="border-t-2 border-b-2 border-gray-800 py-6 my-6">
+          <div class="text-center text-lg font-semibold mb-4">ข้อมูลบิดา-มารดา / Parents Information</div>
+          
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="border-b pb-2">
+              <span class="font-semibold">มารดา / Mother:</span><br>
+              <span class="text-lg">${motherName || '-'}</span>
+            </div>
+            <div class="border-b pb-2">
+              <span class="font-semibold">บิดา / Father:</span><br>
+              <span class="text-lg">${fatherName || '-'}</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-12 text-center text-sm text-gray-600">
+          <p>เอกสารฉบับนี้เป็นเอกสารตัวอย่างเท่านั้น</p>
+          <p>This is a sample document only</p>
+          <p class="mt-4 text-xs">วันที่พิมพ์ / Print Date: ${new Date().toLocaleDateString('th-TH')}</p>
+        </div>
+        
+        <div class="mt-8 text-center">
+          <button onclick="window.print()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+            🖨️ พิมพ์เอกสาร
+          </button>
+        </div>
+      </div>
+    </body>
+    </html>
+  `);
+  previewWindow.document.close();
+});
+
+// ปุ่ม Call API
+document.getElementById('callApiBtn').addEventListener('click', async () => {
+  const hn = document.getElementById('hnInput').value;
+  if(!hn){ alert('กรุณากรอก HN'); return; }
+  
+  try{
+    const res = await fetch(`https://web.monkeytech.co.th:8078/v1/BirthCertificate?hn=${hn}`);
+    const data = await res.json();
+    console.log('Birth Data:', data);
+    
+    // Fill ข้อมูลทารก
+    document.getElementById('babyName').value = `${data.CHILD_FNAME || ''} ${data.CHILD_LNAME || ''}`.trim();
+    document.getElementById('babyGender').value = data.CHILD_GENDER == 55631 ? 'ชาย' : 'หญิง';
+    
+    // แปลงวันที่และเวลา
+    if(data.CHILD_BDATE) {
+      const d = data.CHILD_BDATE;
+      const t = data.CHILD_BTIME || '0000';
+      const dateStr = `${d.substring(0,4)}-${d.substring(4,6)}-${d.substring(6,8)}T${t.substring(0,2)}:${t.substring(2,4)}`;
+      document.getElementById('birthDateTime').value = dateStr;
+    }
+    
+    document.getElementById('birthWeight').value = data.CHILD_WEIGHT || '';
+    document.getElementById('deliveryType').value = data.DELIVERY_METHOD == 100760 ? 'คลอดปกติ' : 'ผ่าตัดคลอด (C-Section)';
+    document.getElementById('birthPlace').value = data.BIRTH_PLACE_NAME || '';
+    
+    // Fill ข้อมูลมารดา
+    document.getElementById('motherName').value = `${data.MOTHER_FNAME || ''} ${data.MOTHER_LNAME || ''}`.trim();
+    document.getElementById('motherIdCard').value = data.MOTHER_PID || '';
+    document.getElementById('motherNationality').value = data.MOTHER_NAT || '';
+    
+    const motherAddr = data.MOTHER_ADDR;
+    if(motherAddr) {
+      document.getElementById('motherAddress').value = [motherAddr.HOUSE_NO, motherAddr.SUBDIST_CODE, motherAddr.DIST_CODE, motherAddr.PROV_CODE].filter(x=>x).join(' ');
+    }
+    
+    // Fill ข้อมูลบิดา
+    document.getElementById('fatherName').value = `${data.FATHER_FNAME || ''} ${data.FATHER_LNAME || ''}`.trim();
+    document.getElementById('fatherIdCard').value = data.FATHER_PID || '';
+    document.getElementById('fatherNationality').value = data.FATHER_NAT || '';
+    
+    const fatherAddr = data.FATHER_ADDR;
+    if(fatherAddr) {
+      document.getElementById('fatherAddress').value = [fatherAddr.HOUSE_NO, fatherAddr.SUBDIST_CODE, fatherAddr.DIST_CODE, fatherAddr.PROV_CODE].filter(x=>x).join(' ');
+    }
+    
+    // Fill ผู้แจ้งเกิด
+    document.getElementById('reporterName').value = `${data.INFORM_FNAME || ''} ${data.INFORM_LNAME || ''}`.trim();
+    
+    const relations = {1: 'มารดา', 2: 'บิดา', 3: 'พยาบาลผู้ทำคลอด', 4: 'ญาติ'};
+    document.getElementById('reporterRelation').value = relations[data.INFORM_ROLE] || '';
+    
+    if(motherAddr) {
+      document.getElementById('reporterAddress').value = [motherAddr.HOUSE_NO, motherAddr.SUBDIST_CODE, motherAddr.DIST_CODE, motherAddr.PROV_CODE].filter(x=>x).join(' ');
+    }
+    
+    alert('✅ ดึงข้อมูลสำเร็จ!');
+  }catch(err){ 
+    console.error(err); 
+    alert('❌ เกิดข้อผิดพลาด: ' + err.message);
+  }
+});
+</script>
+</body>
+</html>
